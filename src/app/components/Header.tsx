@@ -8,24 +8,24 @@ import { usePathname } from "next/navigation";
 type NavItem = { label: string; href: string };
 
 export default function Header() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+    const pathname = usePathname();
+    const [open, setOpen] = useState(false);
 
-  const nav: NavItem[] = useMemo(
-    () => [
-      { label: "Home", href: "/" },
-      { label: "Contact", href: "/contact" },
-      { label: "About", href: "/about" },
-      { label: "Services", href: "/#services" },
-      { label: "FAQ", href: "/#faq" },
-    ],
+    const nav: NavItem[] = useMemo(
+        () => [
+        { label: "Home", href: "/" },
+        { label: "Contact", href: "/contact" },
+        { label: "About", href: "/about" },
+        { label: "Services", href: "/#services" },
+        { label: "FAQ", href: "/#faq" },
+        ],
     []
-  );
+    );
 
   // Close drawer on route change
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    useEffect(() => {
+        setOpen(false);
+    }, [pathname]);
 
   // Close on Escape
   useEffect(() => {
@@ -60,9 +60,9 @@ export default function Header() {
         <nav className="hidden items-center gap-6 text-sm md:flex">
           {nav.map((item) => (
             <Link
-              key={item.label}
-              href={item.href}
-              className="text-neutral-700 hover:text-neutral-900"
+            key={item.label}
+            href={item.href}
+            className="text-neutral-700 hover:text-neutral-900"
             >
               {item.label}
             </Link>
@@ -71,11 +71,11 @@ export default function Header() {
 
         {/* Mobile hamburger */}
         <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-md border border-neutral-200 p-2 md:hidden"
-          aria-label="Open menu"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
+        type="button"
+        className="inline-flex items-center justify-center rounded-md border border-neutral-200 p-2 md:hidden"
+        aria-label="Open menu"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -106,10 +106,10 @@ export default function Header() {
             <nav className="flex flex-col gap-1 p-3">
               {nav.map((item) => (
                 <Link
-                  key={item.label}
-                  href={item.href}
-                  className="rounded-md px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-100"
-                  onClick={() => setOpen(false)}
+                key={item.label}
+                href={item.href}
+                className="rounded-md px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-100"
+                onClick={() => setOpen(false)}
                 >
                   {item.label}
                 </Link>
