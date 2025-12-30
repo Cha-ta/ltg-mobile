@@ -1,226 +1,199 @@
-/* Home page (Figma export)
-   Node: Examples/Home Page (25:1590)
-*/
-const img = "https://www.figma.com/api/mcp/asset/afbaef6b-97e4-42c2-a373-e8aa1fd8c601";
-const imgImage3 = "https://www.figma.com/api/mcp/asset/19cf2b1a-690d-4aa1-92f0-6075c78fcc1f";
-const imgImage = "https://www.figma.com/api/mcp/asset/488b2ffd-509f-4894-bf78-8a5b8357781e";
-const img1 = "https://www.figma.com/api/mcp/asset/5f4797d0-c655-49ad-821b-eba6260ede47";
+"use client";
 
-function Component({ className }: { className?: string }) {
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { Moon } from "lucide-react";
+
+type Service = { title: string; body: string };
+type Faq = { q: string; a: string };
+
+export default function HomePage() {
+  // Auto-scroll when arriving with a hash (e.g., from /about -> /#services)
+  useEffect(() => {
+    const scrollToHash = () => {
+      const id = window.location.hash.replace("#", "");
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
+  }, []);
+
+  const services: Service[] = useMemo(
+    () => [
+      {
+        title: "Tax Preparation",
+        body: "Personal and business returns filed with precision and care.",
+      },
+      {
+        title: "Bookkeeping",
+        body: "Keep your records clean and organized throughout the year.",
+      },
+      {
+        title: "Payroll",
+        body: "Accurate payroll processing that keeps you compliant.",
+      },
+      {
+        title: "Notary Public",
+        body: "Convenient notarization at your location.",
+      },
+      {
+        title: "Business Income Taxes",
+        body:
+          "Body text for whatever you’d like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.",
+      },
+      {
+        title: "New/renewing ITIN Applications",
+        body:
+          "Body text for whatever you’d like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.",
+      },
+    ],
+    []
+  );
+
+  const faqs: Faq[] = useMemo(
+    () => [
+      {
+        q: "How much does tax preparation cost?",
+        a: "Pricing depends on the complexity of your return. We discuss fees upfront so there are no surprises. Simple personal returns cost less than business returns with multiple income sources.",
+      },
+      {
+        q: "When should I start preparing for taxes?",
+        a: "Starting in January gives us time to organize records and identify deductions before the April deadline. Early preparation also means faster refunds if you’re owed money.",
+      },
+      {
+        q: "Do you offer year-round support?",
+        a: "Yes. We help with quarterly estimated taxes, payroll questions, and bookkeeping throughout the year, not just during tax season.",
+      },
+      {
+        q: "What documents should I bring?",
+        a: "Bring income statements, receipts, mortgage interest statements, and any records of deductible expenses. We’ll tell you exactly what we need during your first visit.",
+      },
+      {
+        q: "Can you help with business bookkeeping?",
+        a: "We handle complete bookkeeping for businesses, from daily transaction entry to monthly financial reports that show your true profitability.",
+      },
+    ],
+    []
+  );
+
   return (
-    <div className={className} data-name="☾" data-node-id="19:2263">
-      <p
-        className="absolute font-['Open_Sans:Bold','Noto_Sans_Symbols:Bold',sans-serif] font-bold inset-[0_-28.57%_-34.62%_0] leading-[1.1] text-[32px] text-black"
-        data-node-id="19:2262"
-        style={{ fontVariationSettings: "'wdth' 100" }}
-      >
-        ☾
-      </p>
+    <div className="space-y-12">
+      {/* Hero */}
+      <section className="pt-4 text-center">
+        <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl">
+          Lunas Tax <br /> Group
+        </h1>
+        <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-600">
+          Tax help made <br /> simple and <br /> straightforward
+        </p>
+
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <Link
+            href="/contact"
+            className="rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm text-neutral-900 hover:bg-neutral-200"
+          >
+            Contact Us
+          </Link>
+          <Link
+            href="/#services"
+            className="rounded-md bg-neutral-800 px-4 py-2 text-sm text-white hover:bg-neutral-900"
+          >
+            Learn More
+          </Link>
+        </div>
+      </section>
+
+      {/* Panel Image Double */}
+      <section className="space-y-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-md border border-neutral-200">
+            <Image
+              src="/pics/placeholder.png"
+              alt="PLACEHOLDER IMAGE — replace with office photo"
+              width={1200}
+              height={800}
+              className="h-auto w-full object-cover"
+            />
+          </div>
+          <div className="overflow-hidden rounded-md border border-neutral-200">
+            <Image
+              src="/pics/placeholder.png"
+              alt="PLACEHOLDER IMAGE — replace with secondary photo"
+              width={1200}
+              height={800}
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* What we offer / Services */}
+      <section id="services" className="scroll-mt-24">
+        <h2 className="text-xl font-semibold">What we offer</h2>
+        <p className="mt-1 text-sm text-neutral-600">
+          Everything you need for tax and accounting peace of mind.
+        </p>
+
+        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {services.map((s) => (
+            <div key={s.title} className="flex gap-3">
+              <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300">
+                <Moon className="h-4 w-4 text-neutral-700" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold">{s.title}</h3>
+                <p className="mt-1 text-sm text-neutral-600">{s.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <FaqAccordion faqs={faqs} />
     </div>
   );
 }
 
-export default function ExamplesHomePage() {
+function FaqAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
   return (
-    <div
-      className="bg-[var(--sds-color-background-default-default,white)] content-stretch flex flex-col items-start relative size-full"
-      data-name="Examples/Home Page"
-      data-node-id="25:1590"
-    >
-      <div
-        className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-b-[var(--sds-size-stroke-border,1px)] border-l-0 border-r-0 border-solid border-t-0 content-center flex flex-wrap items-center justify-between overflow-clip p-[var(--sds-size-space-600,24px)] relative shrink-0 w-full"
-        data-name="Header"
-        data-node-id="25:1591"
-      >
-        <div
-          className="content-stretch flex gap-[24px] items-center relative shrink-0"
-          data-name="Block"
-          data-node-id="I25:1591;18:1542"
-        >
-          <div
-            className="content-stretch flex h-[48px] items-center justify-center relative shrink-0 w-[54px]"
-            data-name="Figma"
-            data-node-id="I25:1591;18:1543"
-          >
-            <div className="relative shrink-0 size-[48px]" data-name="image 2" data-node-id="I25:1591;18:1576">
-              <img
-                alt=""
-                className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full"
-                src={img}
-              />
-            </div>
-          </div>
-        </div>
+    <section id="faq" className="scroll-mt-24">
+      <h2 className="text-xl font-semibold">Frequently Asked Questions</h2>
+      <p className="mt-1 text-sm text-neutral-600">
+        Answers to questions we hear most often from clients
+      </p>
 
-        <div
-          className="content-center flex flex-[1_0_0] flex-wrap gap-[var(--sds-size-space-200,8px)] items-center justify-end min-h-px min-w-px relative shrink-0"
-          data-name="Navigation Pill List"
-          data-node-id="I25:1591;18:1546"
-        >
-          <div
-            className="content-stretch flex gap-[var(--sds-size-space-200,0px)] items-center justify-center p-[var(--sds-size-space-200,8px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Navigation Pill"
-            data-node-id="I25:1591;18:1546;7768:20019"
-          >
-            <div
-              className="flex flex-col font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] whitespace-nowrap"
-              data-node-id="I25:1591;18:1546;7768:20019;7768:19967"
-            >
-              <p className="leading-none">Home</p>
+      <div className="mt-6 space-y-3">
+        {faqs.map((f, idx) => {
+          const open = openIndex === idx;
+          return (
+            <div key={f.q} className="rounded-md border border-neutral-200">
+              <button
+                type="button"
+                className="flex w-full items-start justify-between gap-4 px-4 py-3 text-left"
+                aria-expanded={open}
+                onClick={() => setOpenIndex(open ? null : idx)}
+              >
+                <span className="font-semibold">{f.q}</span>
+                <span className="text-lg leading-none text-neutral-500">
+                  {open ? "−" : "+"}
+                </span>
+              </button>
+              {open && (
+                <div className="px-4 pb-4 text-sm text-neutral-600">{f.a}</div>
+              )}
             </div>
-          </div>
-
-          <a
-            className="content-stretch cursor-pointer flex gap-[var(--sds-size-space-200,0px)] items-center justify-center p-[var(--sds-size-space-200,8px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Navigation Pill"
-            data-node-id="I25:1591;18:1546;7768:20051"
-          >
-            <div
-              className="flex flex-col font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] text-left whitespace-nowrap"
-              data-node-id="I25:1591;18:1546;7768:20051;7768:19967"
-            >
-              <p className="leading-none">Contact</p>
-            </div>
-          </a>
-
-          <a
-            className="content-stretch cursor-pointer flex gap-[var(--sds-size-space-200,0px)] items-center justify-center p-[var(--sds-size-space-200,8px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Navigation Pill"
-            data-node-id="I25:1591;18:1546;7768:20093"
-          >
-            <div
-              className="flex flex-col font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] text-left whitespace-nowrap"
-              data-node-id="I25:1591;18:1546;7768:20093;7768:19967"
-            >
-              <p className="leading-none">About</p>
-            </div>
-          </a>
-
-          <div
-            className="content-stretch flex gap-[var(--sds-size-space-200,0px)] items-center justify-center p-[var(--sds-size-space-200,8px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Navigation Pill"
-            data-node-id="I25:1591;18:1546;7768:20145"
-          >
-            <div
-              className="flex flex-col font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] whitespace-nowrap"
-              data-node-id="I25:1591;18:1546;7768:20145;7768:19967"
-            >
-              <p className="leading-none">Services</p>
-            </div>
-          </div>
-
-          <button
-            className="content-stretch cursor-pointer flex gap-[var(--sds-size-space-200,0px)] items-center justify-center p-[var(--sds-size-space-200,8px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Navigation Pill"
-            data-node-id="I25:1591;18:1546;3529:451"
-          >
-            <div
-              className="flex flex-col font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] text-left whitespace-nowrap"
-              data-node-id="I25:1591;18:1546;3529:451;7768:19967"
-            >
-              <p className="leading-none">FAQ</p>
-            </div>
-          </button>
-        </div>
+          );
+        })}
       </div>
-
-      <div
-        className="bg-[var(--sds-color-background-default-secondary,#f5f5f5)] content-stretch flex flex-col gap-[var(--sds-size-space-800,32px)] items-center justify-center px-[var(--sds-size-space-600,24px)] py-[var(--sds-size-space-4000,160px)] relative shrink-0 w-full"
-        data-name="Hero Image"
-        data-node-id="25:1592"
-      >
-        <div
-          className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-center not-italic relative shrink-0 text-center w-full"
-          data-name="Text Content Title"
-          data-node-id="I25:1592;348:15974"
-        >
-          <p
-            className="font-[family-name:var(--sds-typography-title-hero-font-family,'Inter:Bold',sans-serif)] font-[var(--sds-typography-title-hero-font-weight,700)] leading-[1.2] relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-title-hero-size,48px)] tracking-[-0.96px] w-full whitespace-pre-wrap"
-            data-node-id="I25:1592;348:15974;2153:7840"
-          >
-            Lunas Tax Group
-          </p>
-
-          <div
-            className="flex flex-col font-[family-name:var(--sds-typography-subtitle-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-subtitle-font-weight,400)] justify-center leading-[0] relative shrink-0 text-[color:var(--sds-color-text-neutral-secondary,#5a5a5a)] text-[length:var(--sds-typography-subtitle-size-base,32px)] w-full"
-            data-node-id="I25:1592;348:15974;2153:7841"
-          >
-            <p className="leading-[1.2] whitespace-pre-wrap">Tax help made simple and straightforward</p>
-          </div>
-        </div>
-
-        <div
-          className="content-stretch cursor-pointer flex gap-[var(--sds-size-space-400,16px)] items-center justify-center relative shrink-0"
-          data-name="Button Group"
-          data-node-id="I25:1592;348:15975"
-        >
-          <a
-            className="bg-[var(--sds-color-background-neutral-tertiary,#e3e3e3)] border-[var(--sds-color-border-neutral-secondary,#767676)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex gap-[var(--sds-size-space-200,8px)] items-center justify-center overflow-clip p-[var(--sds-size-space-300,12px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Button"
-            data-node-id="I25:1592;348:15975;2072:9447"
-          >
-            <p
-              className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-none not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] text-left"
-              data-node-id="I25:1592;348:15975;2072:9447;9762:5085"
-            >
-              Contact Us
-            </p>
-          </a>
-
-          <button
-            className="bg-[var(--sds-color-background-brand-default,#2c2c2c)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex gap-[var(--sds-size-space-200,8px)] items-center justify-center overflow-clip p-[var(--sds-size-space-300,12px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-            data-name="Button"
-            data-node-id="I25:1592;348:15975;2072:9448"
-          >
-            <p
-              className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-none not-italic relative shrink-0 text-[color:var(--sds-color-text-brand-on-brand,#f5f5f5)] text-[length:var(--sds-typography-body-size-medium,16px)] text-left"
-              data-node-id="I25:1592;348:15975;2072:9448;4185:3781"
-            >
-              Learn More
-            </p>
-          </button>
-        </div>
-      </div>
-
-      <div
-        className="bg-[var(--sds-color-background-default-default,white)] content-stretch flex flex-col gap-[var(--sds-size-space-600,24px)] items-start opacity-80 p-[var(--sds-size-space-600,24px)] relative shrink-0 w-full"
-        data-name="Panel Image Double"
-        data-node-id="27:667"
-      >
-        <div className="h-[196px] relative shrink-0 w-full" data-name="image 3" data-node-id="27:661">
-          <img alt="" className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full" src={imgImage3} />
-        </div>
-
-        <div className="h-[210px] relative shrink-0 w-full" data-name="Image" data-node-id="27:669">
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-            <div className="absolute bg-[var(--sds-color-slate-200,#e3e3e3)] inset-0" />
-            <img alt="" className="absolute max-w-none object-50%-50% object-contain opacity-20 size-full" src={imgImage} />
-          </div>
-        </div>
-      </div>
-
-      {/* Remaining sections (Offer cards, FAQ cards, footer) are already included in this export
-          and can remain as-is. */}
-      <div
-        className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-b-0 border-l-0 border-r-0 border-solid border-t-[var(--sds-size-stroke-border,1px)] content-stretch flex flex-col gap-[24px] items-start overflow-clip p-[var(--sds-size-space-800,32px)] relative shrink-0 w-[375px]"
-        data-name="Footer"
-        data-node-id="25:1595"
-      >
-        <div className="content-stretch flex items-center justify-between min-w-[240px] relative shrink-0 w-full" data-name="Title" data-node-id="I25:1595;21:1561">
-          <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="Figma" data-node-id="I25:1595;21:1562">
-            <div className="content-stretch flex gap-[24px] items-center relative shrink-0" data-name="Block" data-node-id="I25:1595;21:1635">
-              <div className="content-stretch flex h-[48px] items-center justify-center relative shrink-0 w-[54px]" data-name="Figma" data-node-id="I25:1595;21:1636">
-                <div className="relative shrink-0 size-[48px]" data-name="image 2" data-node-id="I25:1595;21:1637">
-                  <img alt="" className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none size-full" src={img} />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="h-[24px] relative shrink-0 w-[104px]" data-name="Button List" data-node-id="I25:1595;21:1564">
-            <img alt="" className="block max-w-none size-full" src={img1} />
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   );
 }

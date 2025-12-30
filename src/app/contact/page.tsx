@@ -1,213 +1,291 @@
-/* Contact page (Figma export)
-  Node: Examples/Contact Us (7:9838)
-*/
-const img = "https://www.figma.com/api/mcp/asset/b1c83dc9-7704-4031-bf9f-40063c9859a5";
-const imgDrag = "https://www.figma.com/api/mcp/asset/53c8b6d0-8b52-4d29-82f8-45bd595e6f89";
-const imgSubtract = "https://www.figma.com/api/mcp/asset/53e6e186-f9a4-40b5-8d83-9641ec57e4f9";
-const img1 = "https://www.figma.com/api/mcp/asset/47b269d7-b58e-4056-b599-b7295db1f80d";
-const img2 = "https://www.figma.com/api/mcp/asset/fcf0c303-f340-4db8-8f31-e5d81c7b0cfa";
-const img3 = "https://www.figma.com/api/mcp/asset/27e77814-ac16-4d69-aef4-8ab416bc0965";
-const img4 = "https://www.figma.com/api/mcp/asset/1a384358-e351-4dc0-b9eb-f618f86694e4";
-const img5 = "https://www.figma.com/api/mcp/asset/9276f599-b5ea-4e8e-8b81-a35d63d54345";
-const img6 = "https://www.figma.com/api/mcp/asset/48097708-d7d9-4d4d-ab24-4342d5aa7b10";
+"use client";
 
-type TextareaFieldProps = {
-  className?: string;
-  hasLabel?: boolean;
-  hasError?: boolean;
-  label?: string;
-  error?: string;
-  description?: string;
-  hasDescription?: boolean;
-  value?: string;
-  state?: "Default";
-  valueType?: "Placeholder";
+import { useMemo, useState } from "react";
+import emailjs from "@emailjs/browser";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+
+type FormState = {
+  fullName: string;
+  phone: string;
+  email: string;
+  subject: string;
+  message: string;
 };
 
-function TextareaField({
-  className,
-  hasLabel = true,
-  hasError = false,
-  label = "Label",
-  error = "Hint",
-  description = "Description",
-  hasDescription = false,
-  value = "Value",
-}: TextareaFieldProps) {
+function formatPhone(input: string) {
+  const d = input.replace(/\D/g, "").slice(0, 10);
+  if (!d) return "";
+  if (d.length <= 3) return `(${d}`;
+  if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
+
+function isValidPhone(v: string) {
+  return /^\(\d{3}\) \d{3}-\d{4}$/.test(v);
+}
+
+function isValidEmail(v: string) {
+  // simple, good-enough validation
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+export default function ContactPage() {
+  const [form, setForm] = useState<FormState>({
+    fullName: "",
+    phone: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const [submitting, setSubmitting] = useState(false);
+  const [modal, setModal] = useState<null | { title: string; body: string }>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const mapsUrl = useMemo(() => {
+    const q = encodeURIComponent("2087 Grand Canal Blvd Ste 10 Stockton, CA 95207");
+    return `https://www.google.com/maps/search/?api=1&query=${q}`;
+  }, []);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+
+    const nextErrors: Record<string, string> = {};
+    if (!form.fullName.trim()) nextErrors.fullName = "Required";
+    if (!form.phone.trim()) nextErrors.phone = "Required";
+    if (form.phone.trim() && !isValidPhone(form.phone)) nextErrors.phone = "Use (xxx) xxx-xxxx";
+    if (!form.email.trim()) nextErrors.email = "Required";
+    if (form.email.trim() && !isValidEmail(form.email)) nextErrors.email = "Invalid email";
+    if (!form.subject.trim()) nextErrors.subject = "Required";
+    if (!form.message.trim()) nextErrors.message = "Required";
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+
+    const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
+    const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
+    const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
+
+    setSubmitting(true);
+    try {
+      // If not configured yet, show a truthful placeholder modal.
+      if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+        setModal({
+          title: "PLACEHOLDER: EmailJS not configured",
+          body:
+            "PLACEHOLDER TEXT — Email sending is not set up yet. Add your EmailJS IDs in .env.local to enable sending. No email was sent.",
+        });
+        return;
+      }
+
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          to_email: "abcd@example.com",
+          from_name: form.fullName,
+          from_email: form.email,
+          phone: form.phone,
+          subject: form.subject,
+          message: form.message,
+        },
+        { publicKey: PUBLIC_KEY }
+      );
+
+      setModal({
+        title: "Message sent",
+        body: "We will get back to you soon.",
+      });
+
+      // Clear form after success
+      setForm({ fullName: "", phone: "", email: "", subject: "", message: "" });
+      setErrors({});
+    } catch (err) {
+      setModal({
+        title: "Something went wrong",
+        body:
+          "PLACEHOLDER TEXT — Sending failed. Check EmailJS configuration and template variables, then try again.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
-    <div data-node-id="7:2604" className={className}>
-      {hasLabel && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] w-full whitespace-pre-wrap"
-          data-node-id="7:2610"
-        >
-          {label}
+    <div className="space-y-10">
+      <section className="pt-4 text-center">
+        <h1 className="text-4xl font-semibold md:text-5xl">Contact Us</h1>
+        <p className="mx-auto mt-4 max-w-sm text-lg text-neutral-600">
+          Get in touch for any questions or inquiries you might have.
         </p>
-      )}
-      {hasDescription && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-secondary,#757575)] text-[length:var(--sds-typography-body-size-medium,16px)] w-full whitespace-pre-wrap"
-          data-node-id="7:2611"
-        >
-          {description}
-        </p>
-      )}
-      <div
-        data-node-id="7:2612"
-        className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex items-start min-h-[80px] min-w-[120px] overflow-clip px-[var(--sds-size-space-400,16px)] py-[var(--sds-size-space-300,12px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0 w-full"
-        data-name="Textarea"
-      >
-        <p
-          className="flex-[1_0_0] font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--sds-color-text-default-tertiary,#b3b3b3)] text-[length:var(--sds-typography-body-size-medium,16px)] whitespace-pre-wrap"
-          data-node-id="7:2613"
-        >
-          {value}
-        </p>
-        <div data-node-id="7:2614" className="absolute bottom-[5.52px] right-[4.52px] size-[6.627px]" data-name="Drag">
-          <div className="absolute inset-[-5.33%]" style={{ "--stroke-0": "rgba(179, 179, 179, 1)" } as React.CSSProperties}>
-            <img className="block max-w-none size-full" alt="" src={imgDrag} />
+      </section>
+
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* Info card */}
+        <div className="rounded-md border border-neutral-200 p-5">
+          <div className="space-y-4 text-sm">
+            <div className="flex gap-3">
+              <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
+                <Phone className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-semibold">Phone:</div>
+                <div className="text-neutral-700">(209) 472-9260</div>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
+                <Mail className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-semibold">Email:</div>
+                <div className="text-neutral-700">abcd@example.com</div>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
+                <Clock className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-semibold">Hours:</div>
+                <div className="text-neutral-700">9:00 AM - 5:00 PM M-F</div>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
+                <MapPin className="h-4 w-4" />
+              </div>
+              <div>
+                <div className="font-semibold">Address:</div>
+                <div className="text-neutral-700">
+                  2087 Grand Canal Blvd Ste 10 <br />
+                  Stockton, CA 95207
+                </div>
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-purple-700 underline"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      {hasError && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-secondary,#757575)] text-[length:var(--sds-typography-body-size-medium,16px)] w-full whitespace-pre-wrap"
-          data-node-id="7:2615"
-        >
-          {error}
-        </p>
+
+        {/* Form */}
+        <form onSubmit={onSubmit} className="rounded-md border border-neutral-200 p-5">
+          <div className="space-y-4">
+            <Field
+              label="Full Name *"
+              value={form.fullName}
+              onChange={(v) => setForm((s) => ({ ...s, fullName: v }))}
+              error={errors.fullName}
+              placeholder="PLACEHOLDER TEXT — type your full name"
+            />
+            <Field
+              label="Phone Number *"
+              value={form.phone}
+              onChange={(v) => setForm((s) => ({ ...s, phone: formatPhone(v) }))}
+              error={errors.phone}
+              placeholder="(555) 555-5555"
+              inputMode="tel"
+            />
+            <Field
+              label="Email Address *"
+              value={form.email}
+              onChange={(v) => setForm((s) => ({ ...s, email: v }))}
+              error={errors.email}
+              placeholder="name@example.com"
+              inputMode="email"
+            />
+            <Field
+              label="Subject *"
+              value={form.subject}
+              onChange={(v) => setForm((s) => ({ ...s, subject: v }))}
+              error={errors.subject}
+              placeholder="PLACEHOLDER TEXT — enter a subject"
+            />
+
+            <div>
+              <label className="text-sm font-medium">Message *</label>
+              <textarea
+                className="mt-1 w-full rounded-md border border-neutral-300 p-3 text-sm outline-none focus:border-neutral-500"
+                rows={5}
+                value={form.message}
+                onChange={(e) => setForm((s) => ({ ...s, message: e.target.value }))}
+                placeholder="PLACEHOLDER TEXT — type your message here"
+              />
+              {errors.message && (
+                <div className="mt-1 text-xs text-red-600">{errors.message}</div>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded-md bg-neutral-800 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-900 disabled:opacity-60"
+            >
+              {submitting ? "Submitting..." : "Submit"}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      {modal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" role="dialog" aria-modal="true">
+          <button
+            className="absolute inset-0 bg-black/40"
+            aria-label="Close dialog"
+            onClick={() => setModal(null)}
+          />
+          <div className="relative w-full max-w-md rounded-md bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-semibold">{modal.title}</h2>
+            <p className="mt-2 text-sm text-neutral-700">{modal.body}</p>
+            <button
+              type="button"
+              className="mt-5 rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm hover:bg-neutral-200"
+              onClick={() => setModal(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );
 }
 
-type InputFieldProps = {
-  className?: string;
-  hasLabel?: boolean;
-  hasError?: boolean;
-  label?: string;
+function Field({
+  label,
+  value,
+  onChange,
+  error,
+  placeholder,
+  inputMode,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
   error?: string;
-  hasDescription?: boolean;
-  description?: string;
-  value?: string;
-  state?: "Default";
-  valueType?: "Placeholder";
-};
-
-function InputField({
-  className,
-  hasLabel = true,
-  hasError = false,
-  label = "Label",
-  error = "Error",
-  hasDescription = false,
-  description = "Description",
-  value = "Value",
-}: InputFieldProps) {
+  placeholder: string;
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+}) {
   return (
-    <div data-node-id="7:2547" className={className}>
-      {hasLabel && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] min-w-full not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)] w-[min-content] whitespace-pre-wrap"
-          data-node-id="7:2553"
-        >
-          {label}
-        </p>
-      )}
-      {hasDescription && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] min-w-full not-italic relative shrink-0 text-[color:var(--sds-color-text-default-secondary,#757575)] text-[length:var(--sds-typography-body-size-medium,16px)] w-[min-content] whitespace-pre-wrap"
-          data-node-id="7:2554"
-        >
-          {description}
-        </p>
-      )}
-      <div
-        data-node-id="7:2555"
-        className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex items-center min-w-[120px] overflow-clip px-[var(--sds-size-space-400,16px)] py-[var(--sds-size-space-300,12px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0 w-full"
-        data-name="Input"
-      >
-        <p
-          className="flex-[1_0_0] font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-none min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--sds-color-text-default-tertiary,#b3b3b3)] text-[length:var(--sds-typography-body-size-medium,16px)] whitespace-pre-wrap"
-          data-node-id="7:2556"
-        >
-          {value}
-        </p>
-      </div>
-      {hasError && (
-        <p
-          className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-[1.4] not-italic relative shrink-0 text-[color:var(--sds-color-text-default-default,#1e1e1e)] text-[length:var(--sds-typography-body-size-medium,16px)]"
-          data-node-id="7:2557"
-        >
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function FormContact({ className }: { className?: string }) {
-  return (
-    <div className={className} data-name="Form Contact" data-node-id="22:1321">
-      <InputField className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-start relative shrink-0 w-full" label="Full Name * " />
-      <InputField className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-start relative shrink-0 w-full" label="Phone Number * " />
-      <InputField className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-start relative shrink-0 w-full" label="Email Address * " />
-      <InputField className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-start relative shrink-0 w-full" label="Subject * " />
-      <TextareaField className="content-stretch flex flex-col gap-[var(--sds-size-space-200,8px)] items-start relative shrink-0 w-full" label="Message * " />
-      <div className="content-stretch flex gap-[var(--sds-size-space-400,16px)] items-center relative shrink-0 w-full" data-name="Button Group" data-node-id="21:1997">
-        <div
-          className="bg-[var(--sds-color-background-brand-default,#2c2c2c)] border-[var(--sds-color-border-brand-default,#2c2c2c)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex flex-[1_0_0] gap-[var(--sds-size-space-200,8px)] items-center justify-center min-h-px min-w-px overflow-clip p-[var(--sds-size-space-300,12px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0"
-          data-name="Button"
-          data-node-id="I21:1997;2072:9461"
-        >
-          <p
-            className="font-[family-name:var(--sds-typography-body-font-family,'Inter:Regular',sans-serif)] font-[var(--sds-typography-body-font-weight-regular,400)] leading-none not-italic relative shrink-0 text-[color:var(--sds-color-text-brand-on-brand,#f5f5f5)] text-[length:var(--sds-typography-body-size-medium,16px)]"
-            data-node-id="I21:1997;2072:9461;4185:3781"
-          >
-            Submit
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EmailContact({ className }: { className?: string }) {
-  return (
-    <div className={className} data-name="Email Contact" data-node-id="23:1684">
-      <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-start min-h-px min-w-px overflow-clip relative shrink-0" data-node-id="23:1589">
-        <div className="h-[24px] relative shrink-0 w-[30px]" data-name="Subtract" data-node-id="23:1605">
-          <img alt="" className="block max-w-none size-full" src={imgSubtract} />
-        </div>
-        <div className="content-stretch flex flex-col gap-[6px] items-start leading-[1.1] relative shrink-0 text-black w-[198px] whitespace-pre-wrap" data-node-id="23:1596">
-          <p className="font-['Open_Sans:Bold',sans-serif] font-bold relative shrink-0 text-[16px] w-full" data-node-id="23:1597" style={{ fontVariationSettings: "'wdth' 100" }}>
-            Email:
-          </p>
-          <p className="font-['Open_Sans:SemiBold',sans-serif] font-semibold relative shrink-0 text-[12px] w-full" data-node-id="23:1598" style={{ fontVariationSettings: "'wdth' 100" }}>
-            Body text
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function ExamplesContactUs() {
-  return (
-    <div className="bg-[var(--sds-color-background-default-default,white)] content-stretch flex flex-col items-start relative size-full" data-name="Examples/Contact Us" data-node-id="7:9838">
-      {/* Header + hero + contact cards + form + footer are included in the exported markup.
-          Keep as-is, or refactor into reusable components. */}
-      {/* (Full export is long; if you want it split into separate components/files, say which framework: Next.js / Vite / CRA.) */}
-      <div className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-b-[var(--sds-size-stroke-border,1px)] border-l-0 border-r-0 border-solid border-t-0 content-center flex flex-wrap items-center justify-between overflow-clip p-[var(--sds-size-space-600,24px)] relative shrink-0 w-full" />
-      <div className="bg-[var(--sds-color-background-default-secondary,#f5f5f5)] content-stretch flex flex-col gap-[var(--sds-size-space-800,32px)] items-center justify-center px-[var(--sds-size-space-600,24px)] py-[var(--sds-size-space-4000,160px)] relative shrink-0 w-full">
-        <div className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex flex-col gap-[var(--sds-size-space-600,24px)] items-start min-w-[320px] px-[12px] py-[24px] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0 w-full">
-          <EmailContact className="content-stretch flex items-center justify-center overflow-clip px-[10px] py-0 relative rounded-[8px] shrink-0 w-[300px]" />
-        </div>
-        <FormContact className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-[var(--sds-size-stroke-border,1px)] border-solid content-stretch flex flex-col gap-[var(--sds-size-space-600,24px)] items-start min-w-[320px] p-[var(--sds-size-space-600,24px)] relative rounded-[var(--sds-size-radius-200,8px)] shrink-0 w-full" />
-      </div>
-      <div className="bg-[var(--sds-color-background-default-default,white)] border-[var(--sds-color-border-default-default,#d9d9d9)] border-b-0 border-l-0 border-r-0 border-solid border-t-[var(--sds-size-stroke-border,1px)] content-stretch flex flex-col gap-[24px] items-start overflow-clip p-[var(--sds-size-space-800,32px)] relative shrink-0 w-[375px]">
-        <img alt="" className="block max-w-none size-full" src={img6} />
-      </div>
+    <div>
+      <label className="text-sm font-medium">{label}</label>
+      <input
+        className="mt-1 w-full rounded-md border border-neutral-300 p-3 text-sm outline-none focus:border-neutral-500"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        inputMode={inputMode}
+      />
+      {error && <div className="mt-1 text-xs text-red-600">{error}</div>}
     </div>
   );
 }

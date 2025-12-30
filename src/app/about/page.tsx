@@ -1,70 +1,158 @@
-/* About page
-  Figma export for node 7:9238 failed due to a Figma MCP rate-limit.
-  This is a clean, production-usable scaffold matching the same header/hero/footer patterns used above.
-  Replace copy/images with the exact About content from your Figma.
-*/import Link from "next/link";
+import Image from "next/image";
+
+type TeamMember = { name: string; bio: string };
+type ValueProp = { title: string; body: string };
 
 export default function AboutPage() {
+  const team: TeamMember[] = [
+    {
+      name: "PLACEHOLDER NAME — replace with real name",
+      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+    },
+    {
+      name: "PLACEHOLDER NAME — replace with real name",
+      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+    },
+    {
+      name: "PLACEHOLDER NAME — replace with real name",
+      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+    },
+  ];
+
+  const props: ValueProp[] = [
+    {
+      title: "What sets us apart",
+      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+    },
+    {
+      title: "We hear what you actually need",
+      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+    },
+    {
+      title: "Quick answers when you need them",
+      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+    },
+    {
+      title: "Expertise you can trust",
+      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+    },
+    {
+      title: "Your success is our mission",
+      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+    },
+  ];
+
   return (
-    <div className="bg-white min-h-screen">
-      <header className="border-b border-[#d9d9d9] p-6 flex items-center justify-between">
-        <div className="h-12 w-12 rounded bg-[#f5f5f5]" />
-        <nav className="flex gap-2 text-[16px]">
-        <Link href="/contact">Contact</Link>
-        <Link href="/about">About</Link>
-        <Link href="/services">Services</Link>
-        <Link href="/faq">FAQ</Link>
-        </nav>
-      </header>
+    <div className="space-y-12">
+      {/* Hero */}
+      <section className="pt-4 text-center">
+        <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl">
+          Over a decade <br />
+          of serving this <br />
+          community
+        </h1>
+        <p className="mx-auto mt-4 max-w-sm text-lg text-neutral-600">
+          Since 2010, Lunas Group has been the accounting partner our neighbors trust.
+          We&apos;ve built our reputation on reliability, expertise, and a genuine
+          commitment to the people we serve.
+        </p>
+      </section>
 
-      <main>
-        <section className="bg-[#f5f5f5] px-6 py-24 text-center">
-          <h1 className="text-[48px] leading-[1.2] tracking-[-0.96px] font-bold text-[#1e1e1e]">About Us</h1>
-          <p className="mt-2 text-[32px] leading-[1.2] text-[#5a5a5a]">
-            {/* Replace with your Figma subtitle */}
-            Learn about Lunas Tax Group and how we support our clients year-round.
-          </p>
-        </section>
-
-        <section className="px-6 py-12 space-y-6">
-          <h2 className="text-[24px] tracking-[-0.48px] font-semibold text-[#1e1e1e]">Our Mission</h2>
-          <p className="text-[16px] leading-[1.4] text-[#757575]">
-            {/* Replace with your Figma body copy */}
-            We provide straightforward tax preparation and accounting services with clear communication and practical guidance.
-          </p>
-
-          <h2 className="text-[24px] tracking-[-0.48px] font-semibold text-[#1e1e1e]">Why Clients Choose Us</h2>
-          <ul className="list-disc pl-6 text-[16px] leading-[1.4] text-[#757575] space-y-2">
-            <li>Transparent fees and expectations</li>
-            <li>Year-round support beyond tax season</li>
-            <li>Services for individuals and small businesses</li>
-          </ul>
-        </section>
-      </main>
-
-      <footer className="border-t border-[#d9d9d9] p-8">
-        <div className="flex items-center justify-between">
-          <div className="h-12 w-12 rounded bg-[#f5f5f5]" />
-          <div className="h-6 w-24 rounded bg-[#f5f5f5]" />
+      {/* About the Business (text + image = one section) */}
+      <section className="space-y-6">
+        <div className="space-y-2 text-center">
+          <h2 className="text-lg font-semibold">About the Business</h2>
+          <p className="text-sm text-neutral-600">Specialties</p>
         </div>
-        <div className="mt-6 grid gap-6">
-          <div>
-            <div className="font-bold text-[#1e1e1e]">Services</div>
-            <div className="text-[#1e1e1e]">Tax Prep</div>
-            <div className="text-[#1e1e1e]">Bookkeeping</div>
-            <div className="text-[#1e1e1e]">Payroll</div>
-            <div className="text-[#1e1e1e]">Notary</div>
-            <div className="text-[#1e1e1e]">ITIN Help</div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="space-y-6 text-sm text-neutral-700">
+            <p className="leading-relaxed text-neutral-700">
+              Lunas Group specializes in providing our clients with quality and dependable
+              services that assist our clients financial needs. Ranging from tax preparation
+              to payroll we are here to help our clients feel financially secure,
+              knowledgeable, and aware. We also specialize in listening to our clients needs
+              and requests as well as providing them with prompt solutions to their concerns.
+            </p>
+
+            <div className="space-y-2 text-center">
+              <h3 className="text-sm font-semibold text-neutral-900">History</h3>
+            </div>
+
+            <p className="leading-relaxed text-neutral-700">
+              Established in 2010. Lunas Group has been in business for over 10 years. We
+              take pride in serving and equipping our community with dependable and quality
+              Accounting Services which include Personal and Business Tax Preparation,
+              Bookkeeping, Payroll, as well as Notary Public and Insurance Services among
+              other additional services. We invite you to stop by our warm and friendly
+              office to become acquainted with us and discuss your needs and concerns.
+            </p>
           </div>
-          <div>
-            <div className="font-bold text-[#1e1e1e]">Company</div>
-            <div className="text-[#1e1e1e]">About</div>
-            <div className="text-[#1e1e1e]">FAQ</div>
-            <div className="text-[#1e1e1e]">Reviews</div>
-            <div className="text-[#1e1e1e]">Location</div>
+
+          <div className="overflow-hidden rounded-md border border-neutral-200">
+            <Image
+              src="/pics/placeholder.png"
+              alt="PLACEHOLDER IMAGE — replace with About image"
+              width={1200}
+              height={1200}
+              className="h-auto w-full object-cover"
+            />
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Meet the team */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold">Meet the team</h2>
+          <p className="text-sm text-neutral-600">
+            The faces behind your financial confidence.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {team.map((m, idx) => (
+            <div key={idx} className="rounded-md border border-neutral-200">
+              <div className="overflow-hidden border-b border-neutral-200">
+                <Image
+                  src="/pics/placeholder.png"
+                  alt="PLACEHOLDER IMAGE — replace with team member photo"
+                  width={1200}
+                  height={800}
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+              <div className="p-4">
+                <h3 className="font-semibold">{m.name}</h3>
+                <p className="mt-2 text-sm text-neutral-600">{m.bio}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* What sets us apart */}
+      <section className="space-y-6">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {props.map((p) => (
+            <div key={p.title} className="flex gap-4">
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-neutral-200">
+                <Image
+                  src="/pics/placeholder.png"
+                  alt="PLACEHOLDER IMAGE — replace with icon/image"
+                  width={400}
+                  height={400}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div>
+                <h3 className="font-semibold">{p.title}</h3>
+                <p className="mt-2 text-sm text-neutral-600">{p.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
