@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPinned, Phone } from "lucide-react";
 
 type FormState = {
   fullName: string;
@@ -42,9 +42,9 @@ export default function ContactPage() {
   const [modal, setModal] = useState<null | { title: string; body: string }>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const mapsUrl = useMemo(() => {
+  const MapPinnedsUrl = useMemo(() => {
     const q = encodeURIComponent("2087 Grand Canal Blvd Ste 10 Stockton, CA 95207");
-    return `https://www.google.com/maps/search/?api=1&query=${q}`;
+    return `https://www.google.com/MapPinneds/search/?api=1&query=${q}`;
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
@@ -82,7 +82,7 @@ export default function ContactPage() {
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          to_email: "abcd@example.com",
+          to_email: "hatsbats2@gmail.com",
           from_name: form.fullName,
           from_email: form.email,
           phone: form.phone,
@@ -124,7 +124,7 @@ export default function ContactPage() {
         {/* Info card */}
         <div className="rounded-md border border-neutral-200 p-5">
           <div className="space-y-4 text-sm">
-            <div className="flex gap-3">
+            <div className="flex gap-3 items-start">
               <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
                 <Phone className="h-4 w-4" />
               </div>
@@ -134,7 +134,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 items-start">
               <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
                 <Mail className="h-4 w-4" />
               </div>
@@ -144,7 +144,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 items-start">
               <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
                 <Clock className="h-4 w-4" />
               </div>
@@ -154,9 +154,9 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 items-start">
               <div className="mt-0.5 rounded-md bg-purple-700 p-2 text-white">
-                <MapPin className="h-4 w-4" />
+                <MapPinned className="h-4 w-4" />
               </div>
               <div>
                 <div className="font-semibold">Address:</div>
@@ -165,10 +165,10 @@ export default function ContactPage() {
                   Stockton, CA 95207
                 </div>
                 <a
-                  href={mapsUrl}
+                  href={MapPinnedsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-block text-purple-700 underline"
+                  className="inline-block text-purple-700 underline"
                 >
                   Open in Google Maps
                 </a>
@@ -185,7 +185,7 @@ export default function ContactPage() {
               value={form.fullName}
               onChange={(v) => setForm((s) => ({ ...s, fullName: v }))}
               error={errors.fullName}
-              placeholder="PLACEHOLDER TEXT — type your full name"
+              placeholder="John Smith"
             />
             <Field
               label="Phone Number *"
@@ -208,7 +208,7 @@ export default function ContactPage() {
               value={form.subject}
               onChange={(v) => setForm((s) => ({ ...s, subject: v }))}
               error={errors.subject}
-              placeholder="PLACEHOLDER TEXT — enter a subject"
+              placeholder="Enter a subject"
             />
 
             <div>
@@ -218,7 +218,7 @@ export default function ContactPage() {
                 rows={5}
                 value={form.message}
                 onChange={(e) => setForm((s) => ({ ...s, message: e.target.value }))}
-                placeholder="PLACEHOLDER TEXT — type your message here"
+                placeholder="Type your message here"
               />
               {errors.message && (
                 <div className="mt-1 text-xs text-red-600">{errors.message}</div>
