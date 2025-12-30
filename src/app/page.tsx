@@ -45,12 +45,12 @@ export default function HomePage() {
       {
         title: "Business Income Taxes",
         body:
-          "Body text for whatever you’d like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.",
+          "From filing to planning, we help your business report income correctly and stay tax-ready all year.",
       },
       {
-        title: "New/renewing ITIN Applications",
+        title: "New/Renewing ITIN Applications",
         body:
-          "Body text for whatever you’d like to say. Add main takeaway points, quotes, anecdotes, or even a very very short story.",
+          "We guide you through the ITIN process, verify required documents, and prepare your application accurately to meet IRS requirements.",
       },
     ],
     []
