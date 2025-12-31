@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Clock, Mail, MapPinned, Phone } from "lucide-react";
 
@@ -28,6 +28,8 @@ function isValidEmail(v: string) {
   // simple, good-enough validation
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 }
+const MapPinnedsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Lunas Tax Group")}`;
+
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>({
@@ -42,10 +44,6 @@ export default function ContactPage() {
   const [modal, setModal] = useState<null | { title: string; body: string }>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const MapPinnedsUrl = useMemo(() => {
-    const q = encodeURIComponent("2087 Grand Canal Blvd Ste 10 Stockton, CA 95207");
-    return `https://www.google.com/MapPinneds/search/?api=1&query=${q}`;
-  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -140,7 +138,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="font-semibold">Email:</div>
-                <div className="text-neutral-700">abcd@example.com</div>
+                <div className="text-neutral-700">name@example.com</div>
               </div>
             </div>
 
