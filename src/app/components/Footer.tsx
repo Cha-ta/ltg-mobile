@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Circle, Instagram } from "lucide-react";
 
+
+
 const yelpUrl =
-  "https://www.yelp.com/search?find_desc=Tax+Services&find_loc=Stockton%2C+CA";
+  "https://www.yelp.com/biz/lunas-group-stockton?osq=Lunas+Tax+Group&override_cta=Ask+for+information";
 const igUrl = "https://www.instagram.com/lunastaxgroup/";
-const mailto = "mailto:abcd@example.com";
+const mailto = "mailto:hatsbats2@gmail.com";
 const tel = "tel:+12094729260";
-const mapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=2087%20Grand%20Canal%20Blvd%20Ste%2010%20Stockton%2C%20CA%2095207";
+const reviewUrl = 
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Lunas Tax Group")}`;
+
 
 export default function Footer() {
+
   return (
     <footer className="border-t border-neutral-200 bg-white px-4 py-8 md:px-8">
       <div className="mx-auto w-full max-w-5xl">
@@ -21,19 +25,19 @@ export default function Footer() {
 
           <div className="flex items-center gap-3">
             <a
-              href={yelpUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-neutral-200 px-3 py-2 text-sm hover:bg-neutral-100"
+            href={yelpUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-neutral-200 px-3 py-2 text-sm hover:bg-neutral-100"
             >
-              Yelp
+            Yelp
             </a>
             <a
-              href={igUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-neutral-200 p-2 hover:bg-neutral-100"
-              aria-label="Instagram"
+            href={igUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md border border-neutral-200 p-2 hover:bg-neutral-100"
+            aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
             </a>
@@ -44,11 +48,11 @@ export default function Footer() {
           <div>
             <div className="text-sm font-semibold">Services</div>
             <ul className="mt-2 space-y-1 text-sm text-neutral-700">
-              <li>Tax Prep</li>
-              <li>Bookkeeping</li>
-              <li>Payroll</li>
-              <li>Notary</li>
-              <li>ITIN Help</li>
+            <li>Tax Prep</li>
+            <li>Bookkeeping</li>
+            <li>Payroll</li>
+            <li>Notary</li>
+            <li>ITIN Help</li>
             </ul>
           </div>
 
@@ -67,20 +71,20 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href={yelpUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
+                href={reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
                 >
                   Reviews
                 </a>
               </li>
               <li>
                 <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
+                href={reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
                 >
                   Location
                 </a>
@@ -93,32 +97,32 @@ export default function Footer() {
             <ul className="mt-2 space-y-1 text-sm text-neutral-700">
               <li>
                 <a
-                  href={igUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
+                href={igUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
                 >
                   Instagram
                 </a>
               </li>
               <li>
                 <a
-                  href={yelpUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline"
+                href={yelpUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
                 >
                   Yelp
                 </a>
               </li>
               <li>
                 <a href={mailto} className="hover:underline">
-                  Email Us
+                Email Us
                 </a>
               </li>
               <li>
                 <a href={tel} className="hover:underline">
-                  Call Now
+                Call Now
                 </a>
               </li>
             </ul>
