@@ -15,39 +15,39 @@ type ValueProp = { title: string; body: string };
 export default function AboutPage() {
   const team: TeamMember[] = [
     {
-      name: "PLACEHOLDER NAME — replace with real name",
-      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+      name: "Beatriz Salazar, Founder & CEO",
+      bio: "Bio for this team member.",
     },
     {
-      name: "PLACEHOLDER NAME — replace with real name",
-      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+      name: "Ygnrid Castro",
+      bio: "Bio for this team member.",
     },
     {
-      name: "PLACEHOLDER NAME — replace with real name",
-      bio: "PLACEHOLDER TEXT — replace this with a short bio for this team member.",
+      name: "First Last",
+      bio: "Bio for this team member.",
     },
   ];
 
   const props: ValueProp[] = [
     {
       title: "What sets us apart",
-      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+      body: "Local, detail-focused service, real advice, clear pricing, and no rushing you out the door.",
     },
     {
       title: "We hear what you actually need",
-      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+      body: "Your tax situation isn’t one-size-fits-all. We tailor the plan to your goals and timeline.",
     },
     {
       title: "Quick answers when you need them",
-      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+      body: "Call, text, or email—we’re easy to reach and don’t leave you waiting for days.",
     },
     {
       title: "Expertise you can trust",
-      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+      body: "We stay current on tax rules and apply them carefully, so your return is done right.",
     },
     {
       title: "Your success is our mission",
-      body: "PLACEHOLDER TEXT — replace this paragraph with your differentiator.",
+      body: "We don’t just file, we help you plan, stay organized, and keep more of what you earn.",
     },
   ];
 
