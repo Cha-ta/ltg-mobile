@@ -1,4 +1,13 @@
-import Image from "next/image";
+import Image from 'next/image';
+import about from "@/assets/about.png";
+import beatriz from "@/assets/beatriz.png";
+import whatSetsUsApart from "@/assets/whatSetsUsApart.png";
+import weListen from "@/assets/weListen.png";
+import quickAnswers from "@/assets/quickAnswers.png";
+import expertiseYouCanTrust from "@/assets/expertiseYouCanTrust.png";
+import success from "@/assets/success.png";
+
+
 
 type TeamMember = { name: string; bio: string };
 type ValueProp = { title: string; body: string };
@@ -91,8 +100,8 @@ export default function AboutPage() {
 
           <div className="overflow-hidden rounded-md border border-neutral-200">
             <Image
-              src="/pics/placeholder.png"
-              alt="PLACEHOLDER IMAGE — replace with About image"
+              src={about}
+              alt="About the business"
               width={1200}
               height={1200}
               className="h-auto w-full object-cover"
@@ -115,8 +124,8 @@ export default function AboutPage() {
             <div key={idx} className="rounded-md border border-neutral-200">
               <div className="overflow-hidden border-b border-neutral-200">
                 <Image
-                  src="/pics/placeholder.png"
-                  alt="PLACEHOLDER IMAGE — replace with team member photo"
+                  src={beatriz}
+                  alt="Beatriz, the founder of Lunas Group"
                   width={1200}
                   height={800}
                   className="h-auto w-full object-cover"
@@ -138,7 +147,7 @@ export default function AboutPage() {
             <div key={p.title} className="flex gap-4">
               <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-neutral-200">
                 <Image
-                  src="/pics/placeholder.png"
+                  src={whatSetsUsApart} 
                   alt="PLACEHOLDER IMAGE — replace with icon/image"
                   width={400}
                   height={400}
