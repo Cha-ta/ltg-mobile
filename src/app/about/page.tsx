@@ -19,11 +19,11 @@ export default function AboutPage() {
       bio: "Bio for this team member.",
     },
     {
-      name: "Ygnrid Castro",
+      name: "Yngrid Castro, Partner ",
       bio: "Bio for this team member.",
     },
     {
-      name: "First Last",
+      name: "Obdulia Melendez, Office Coordinator",
       bio: "Bio for this team member.",
     },
   ];
@@ -92,7 +92,7 @@ export default function AboutPage() {
               Established in 2010. Lunas Group has been in business for over 10 years. We
               take pride in serving and equipping our community with dependable and quality
               Accounting Services which include Personal and Business Tax Preparation,
-              Bookkeeping, Payroll, as well as Notary Public and Insurance Services among
+              Bookkeeping, Payroll, as well as Notary Public among
               other additional services. We invite you to stop by our warm and friendly
               office to become acquainted with us and discuss your needs and concerns.
             </p>

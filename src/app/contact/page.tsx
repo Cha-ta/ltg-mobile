@@ -128,7 +128,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="font-semibold">Phone:</div>
-                <div className="text-neutral-700">(209) 472-9260</div>
+                <div className="text-neutral-700">(209) 470-1134</div>
               </div>
             </div>
 
@@ -138,7 +138,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="font-semibold">Email:</div>
-                <div className="text-neutral-700">name@example.com</div>
+                <div className="text-neutral-700">LunasGroup1@gmail.com</div>
               </div>
             </div>
 
