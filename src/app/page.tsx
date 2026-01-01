@@ -4,6 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Moon } from "lucide-react";
+import outsideOffice from "@/assets/outsideOffice.png";
+import insideOffice from "@/assets/insideOffice.png";
+
+
 
 type Service = { title: string; body: string };
 type Faq = { q: string; a: string };
@@ -114,8 +118,8 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="overflow-hidden rounded-md border border-neutral-200">
             <Image
-              src="/pics/placeholder.png"
-              alt="PLACEHOLDER IMAGE — replace with office photo"
+              src={outsideOffice}
+              alt="Outside view of office"
               width={1200}
               height={800}
               className="h-auto w-full object-cover"
@@ -123,8 +127,8 @@ export default function HomePage() {
           </div>
           <div className="overflow-hidden rounded-md border border-neutral-200">
             <Image
-              src="/pics/placeholder.png"
-              alt="PLACEHOLDER IMAGE — replace with secondary photo"
+              src={insideOffice}
+              alt="Inside view of office"
               width={1200}
               height={800}
               className="h-auto w-full object-cover"
