@@ -1,28 +1,35 @@
 import Image from 'next/image';
+import {StaticImageData} from 'next/image';
+
 import about from "@/assets/about.png";
-import beatriz from "@/assets/beatriz.png";
 import whatSetsUsApart from "@/assets/whatSetsUsApart.png";
 import weListen from "@/assets/weListen.png";
 import quickAnswers from "@/assets/quickAnswers.png";
 import expertiseYouCanTrust from "@/assets/expertiseYouCanTrust.png";
 import success from "@/assets/success.png";
+import beatriz from "@/assets/beatriz.jpg";
+import obdulia from "@/assets/obdulia.jpg";
+import obdulia2 from "@/assets/obdulia2.jpg";
 
 
 
-type TeamMember = { name: string; bio: string };
-type ValueProp = { title: string; body: string };
+type TeamMember = {image: StaticImageData; name: string; bio: string };
+type ValueProp = { image: StaticImageData; title: string; body: string };
 
 export default function AboutPage() {
   const team: TeamMember[] = [
     {
+      image: beatriz,
       name: "Beatriz Salazar, Founder & CEO",
       bio: "Bio for this team member.",
     },
     {
+      image: obdulia2,
       name: "Yngrid Castro, Partner ",
       bio: "Bio for this team member.",
     },
     {
+      image: obdulia,
       name: "Obdulia Melendez, Office Coordinator",
       bio: "Bio for this team member.",
     },
@@ -30,22 +37,27 @@ export default function AboutPage() {
 
   const props: ValueProp[] = [
     {
+      image: whatSetsUsApart,
       title: "What sets us apart",
       body: "Local, detail-focused service, real advice, clear pricing, and no rushing you out the door.",
     },
     {
+      image: weListen,
       title: "We hear what you actually need",
       body: "Your tax situation isn’t one-size-fits-all. We tailor the plan to your goals and timeline.",
     },
     {
+      image: quickAnswers,
       title: "Quick answers when you need them",
       body: "Call, text, or email—we’re easy to reach and don’t leave you waiting for days.",
     },
     {
+      image: expertiseYouCanTrust,
       title: "Expertise you can trust",
       body: "We stay current on tax rules and apply them carefully, so your return is done right.",
     },
     {
+      image: success,
       title: "Your success is our mission",
       body: "We don’t just file, we help you plan, stay organized, and keep more of what you earn.",
     },
@@ -124,8 +136,8 @@ export default function AboutPage() {
             <div key={idx} className="rounded-md border border-neutral-200">
               <div className="overflow-hidden border-b border-neutral-200">
                 <Image
-                  src={beatriz}
-                  alt="Beatriz, the founder of Lunas Group"
+                  src={m.image}
+                  alt={m.name}
                   width={1200}
                   height={800}
                   className="h-auto w-full object-cover"
@@ -147,8 +159,8 @@ export default function AboutPage() {
             <div key={p.title} className="flex gap-4">
               <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border border-neutral-200">
                 <Image
-                  src={whatSetsUsApart} 
-                  alt="PLACEHOLDER IMAGE — replace with icon/image"
+                  src={p.image}
+                  alt={p.title}
                   width={400}
                   height={400}
                   className="h-full w-full object-cover"
