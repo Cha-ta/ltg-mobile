@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Clock, Mail, MapPinned, Phone } from "lucide-react";
 
@@ -45,7 +45,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     const nextErrors: Record<string, string> = {};
@@ -80,12 +80,15 @@ export default function ContactPage() {
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          to_email: "Lunasgroup1@gmail.com",
+          // Support both {{from_name}} and {{name}} in the EmailJS template.
           from_name: form.fullName,
+          name: form.fullName,
+          // Reply-To / From Email
           from_email: form.email,
-          phone: form.phone,
+          reply_to: form.email,
           subject: form.subject,
           message: form.message,
+          phone: form.phone,
         },
         { publicKey: PUBLIC_KEY }
       );
