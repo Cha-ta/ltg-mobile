@@ -148,7 +148,7 @@ export default function HomePage() {
           {services.map((s) => (
             <div key={s.title} className="flex gap-3">
               <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300">
-                <Moon className="h-4 w-4 text-neutral-700" />
+                <Moon className="h-4 w-8 text-neutral-700" />
               </div>
               <div>
                 <h3 className="text-base font-semibold">{s.title}</h3>
