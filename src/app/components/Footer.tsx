@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { Circle, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 
+import Logo from "@/app/components/Logo";
 
 
 const yelpUrl =
   "https://www.yelp.com/biz/lunas-group-stockton?osq=Lunas+Tax+Group&override_cta=Ask+for+information";
 const igUrl = "https://www.instagram.com/lunastaxgroup/";
-const mailto = "mailto:hatsbats2@gmail.com";
-const tel = "tel:+12094729260";
+const mailto = "mailto:Lunasgroup1@gmail.com";
+const tel = "tel:+12094701134";
 const reviewUrl = 
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Lunas Tax Group")}`;
 
@@ -19,7 +20,7 @@ export default function Footer() {
       <div className="mx-auto w-full max-w-5xl">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Circle className="h-8 w-8 text-purple-700" />
+            <Logo className="h-8 w-8 text-purple-700" />
             <span className="sr-only">Lunas Tax Group</span>
           </Link>
 
