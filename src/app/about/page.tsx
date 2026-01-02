@@ -83,11 +83,15 @@ export default function AboutPage() {
       <section className="space-y-6">
         <div className="space-y-2 text-center">
           <h2 className="text-lg font-semibold">About the Business</h2>
-          <p className="text-sm text-neutral-600">Specialties</p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
           <div className="space-y-6 text-sm text-neutral-700">
+
+            <div className="text-center">
+              <h2 className="text-sm font-semibold text-neutral-900">Specialties</h2>
+            </div>
+            
             <p className="leading-relaxed text-neutral-700">
               Lunas Group specializes in providing our clients with quality and dependable
               services that assist our clients financial needs. Ranging from tax preparation
@@ -97,7 +101,7 @@ export default function AboutPage() {
             </p>
 
             <div className="space-y-2 text-center">
-              <h3 className="text-sm font-semibold text-neutral-900">History</h3>
+              <h2 className="text-sm font-semibold text-neutral-900">History</h2>
             </div>
 
             <p className="leading-relaxed text-neutral-700">
