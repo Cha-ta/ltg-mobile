@@ -80,7 +80,7 @@ export default function ContactPage() {
         SERVICE_ID,
         TEMPLATE_ID,
         {
-          to_email: "hatsbats2@gmail.com",
+          to_email: "Lunasgroup1@gmail.com",
           from_name: form.fullName,
           from_email: form.email,
           phone: form.phone,
@@ -138,7 +138,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <div className="font-semibold">Email:</div>
-                <div className="text-neutral-700">LunasGroup1@gmail.com</div>
+                <div className="text-neutral-700">Lunasgroup1@gmail.com</div>
               </div>
             </div>
 
