@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Menu, X, Circle } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import Logo from "@/app/components/Logo";
 
 type NavItem = { label: string; href: string };
 
@@ -52,7 +53,7 @@ export default function Header() {
       <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3 md:px-8">
         {/* Logo -> Home top */}
         <Link href="/" className="flex items-center gap-2">
-          <Circle className="h-8 w-8 text-purple-700" />
+          <Logo className="h-8 w-8 text-purple-700" />
           <span className="sr-only">Lunas Tax Group</span>
         </Link>
 
