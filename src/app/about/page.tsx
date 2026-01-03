@@ -9,7 +9,7 @@ import expertiseYouCanTrust from "@/assets/expertiseYouCanTrust.png";
 import success from "@/assets/success.png";
 import beatriz from "@/assets/beatriz.jpg";
 import obdulia from "@/assets/obdulia.jpg";
-import obdulia2 from "@/assets/obdulia2.jpg";
+import yngrid from "@/assets/yngrid.png";
 
 
 
@@ -24,7 +24,7 @@ export default function AboutPage() {
       bio: "Bio for this team member.",
     },
     {
-      image: obdulia2,
+      image: yngrid,
       name: "Yngrid Castro, Partner ",
       bio: "Bio for this team member.",
     },
