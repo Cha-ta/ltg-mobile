@@ -69,9 +69,9 @@ export default function ContactPage() {
       // If not configured yet, show a truthful placeholder modal.
       if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
         setModal({
-          title: "PLACEHOLDER: EmailJS not configured",
+          title: " EmailJS not configured",
           body:
-            "PLACEHOLDER TEXT — Email sending is not set up yet. Add your EmailJS IDs in .env.local to enable sending. No email was sent.",
+            "Email sending is not set up yet. Add your EmailJS IDs in .env.local to enable sending. No email was sent.",
         });
         return;
       }
