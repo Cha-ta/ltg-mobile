@@ -83,7 +83,7 @@ export default function AboutPage() {
           community
         </h1>
         <p className="mx-auto mt-4 max-w-sm text-lg text-neutral-600">
-          Since 2010, Lunas Group has been the accounting partner our neighbors trust.
+          Since 2010, Lunas Tax Group has been the accounting partner our neighbors trust.
           We&apos;ve built our reputation on reliability, expertise, and a genuine
           commitment to the people we serve.
         </p>
@@ -103,7 +103,7 @@ export default function AboutPage() {
             </div>
             
             <p className="leading-relaxed text-neutral-700">
-              Lunas Group specializes in providing our clients with quality and dependable
+              Lunas Tax Group specializes in providing our clients with quality and dependable
               services that assist our clients financial needs. Ranging from tax preparation
               to payroll we are here to help our clients feel financially secure,
               knowledgeable, and aware. We also specialize in listening to our clients needs
@@ -115,7 +115,7 @@ export default function AboutPage() {
             </div>
 
             <p className="leading-relaxed text-neutral-700">
-              Established in 2010. Lunas Group has been in business for over 10 years. We
+              Established in 2010. Lunas Tax Group has been in business for over 10 years. We
               take pride in serving and equipping our community with dependable and quality
               Accounting Services which include Personal and Business Tax Preparation,
               Bookkeeping, Payroll, as well as Notary Public among
