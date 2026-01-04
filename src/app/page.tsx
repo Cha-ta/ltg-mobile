@@ -4,8 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Moon } from "lucide-react";
+
+
 import outsideOffice from "@/assets/outsideOffice.png";
 import insideOffice from "@/assets/insideOffice.png";
+
 
 
 

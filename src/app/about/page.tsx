@@ -1,5 +1,7 @@
 import Image from 'next/image';
 import {StaticImageData} from 'next/image';
+import type { Metadata } from "next";
+
 
 import about from "@/assets/about.png";
 import whatSetsUsApart from "@/assets/whatSetsUsApart.png";
@@ -15,6 +17,14 @@ import yngrid from "@/assets/yngrid.png";
 
 type TeamMember = {image: StaticImageData; name: string; bio: string };
 type ValueProp = { image: StaticImageData; title: string; body: string };
+
+
+export const metadata: Metadata = {
+  title: "About Lunas Tax Group | Meet Our Tax Experts in Stockton",
+  description:
+    "Learn about Lunas Tax Group's mission to provide trusted tax and accounting services to Stockton, CA. Meet our team and our commitment to your financial success.",
+};
+
 
 export default function AboutPage() {
   const team: TeamMember[] = [
