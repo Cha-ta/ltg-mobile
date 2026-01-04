@@ -5,8 +5,9 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Lunas Tax Group",
-  description: "Tax help made simple and straightforward",
+  title: "Lunas Tax Group | Tax Preparation in Stockton, CA",
+  description:
+    "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 472-9260 or contact us online.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
