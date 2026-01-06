@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   title: "Lunas Tax Group | Tax Preparation in Stockton, CA",
   description:
     "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 472-9260 or contact us online.",
-};
+  icons: {
+    icon: "/favicon.ico",
+  },
+  };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
