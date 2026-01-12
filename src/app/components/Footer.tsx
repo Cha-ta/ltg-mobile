@@ -16,11 +16,11 @@ const reviewUrl =
 export default function Footer() {
 
   return (
-    <footer className="border-t border-neutral-200 bg-white px-4 py-8 md:px-8">
+    <footer className="bg-[#3E2A48] px-4 py-8 md:px-8">
       <div className="mx-auto w-full max-w-5xl">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-8 w-8 text-purple-700" />
+            <Logo className="h-8 w-8 text-purple-300" />
             <span className="sr-only">Lunas Tax Group</span>
           </Link>
 
@@ -29,7 +29,7 @@ export default function Footer() {
             href={yelpUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-neutral-200 px-3 py-2 text-sm hover:bg-neutral-100"
+            className="rounded-md border border-white/60 px-3 py-2 text-sm text-white/80 transition-all hover:bg-white/10 hover:text-white"
             >
             Yelp
             </a>
@@ -37,7 +37,7 @@ export default function Footer() {
             href={igUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-neutral-200 p-2 hover:bg-neutral-100"
+            className="rounded-md border border-white/60 p-2 text-white/80 transition-all hover:bg-white/10 hover:text-white"
             aria-label="Instagram"
             >
               <Instagram className="h-5 w-5" />
@@ -47,8 +47,8 @@ export default function Footer() {
 
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div>
-            <div className="text-sm font-semibold">Services</div>
-            <ul className="mt-2 space-y-1 text-sm text-neutral-700">
+            <div className="text-sm font-semibold text-white">Services</div>
+            <ul className="mt-2 space-y-1 text-sm text-white/70">
             <li>Tax Prep</li>
             <li>Bookkeeping</li>
             <li>Payroll</li>
@@ -58,15 +58,15 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="text-sm font-semibold">Company</div>
-            <ul className="mt-2 space-y-1 text-sm text-neutral-700">
+            <div className="text-sm font-semibold text-white">Company</div>
+            <ul className="mt-2 space-y-1 text-sm text-white/70">
               <li>
-                <Link href="/about" className="hover:underline">
+                <Link href="/about" className="transition-colors hover:text-white">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/#faq" className="hover:underline">
+                <Link href="/#faq" className="transition-colors hover:text-white">
                   FAQ
                 </Link>
               </li>
@@ -75,7 +75,7 @@ export default function Footer() {
                 href={reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="transition-colors hover:text-white"
                 >
                   Reviews
                 </a>
@@ -85,7 +85,7 @@ export default function Footer() {
                 href={reviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="transition-colors hover:text-white"
                 >
                   Location
                 </a>
@@ -94,14 +94,14 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="text-sm font-semibold">Connect</div>
-            <ul className="mt-2 space-y-1 text-sm text-neutral-700">
+            <div className="text-sm font-semibold text-white">Connect</div>
+            <ul className="mt-2 space-y-1 text-sm text-white/70">
               <li>
                 <a
                 href={igUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="transition-colors hover:text-white"
                 >
                   Instagram
                 </a>
@@ -111,18 +111,18 @@ export default function Footer() {
                 href={yelpUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="transition-colors hover:text-white"
                 >
                   Yelp
                 </a>
               </li>
               <li>
-                <a href={mailto} className="hover:underline">
+                <a href={mailto} className="transition-colors hover:text-white">
                 Email Us
                 </a>
               </li>
               <li>
-                <a href={tel} className="hover:underline">
+                <a href={tel} className="transition-colors hover:text-white">
                 Call Now
                 </a>
               </li>
