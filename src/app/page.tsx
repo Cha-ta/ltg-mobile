@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Moon } from "lucide-react";
+import { Moon, CheckCircle2 } from "lucide-react";
 
 
 import outsideOffice from "@/assets/outsideOffice.png";
@@ -92,27 +92,45 @@ export default function HomePage() {
   return (
     <div className="space-y-12">
       {/* Hero */}
-      <section className="pt-4 text-center">
-        <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl">
-          Lunas Tax <br /> Group
-        </h1>
-        <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-600">
-          Tax help made <br /> simple and <br /> straightforward
-        </p>
+      <section className="pt-4">
+        <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 px-6 py-12 text-center md:px-8 md:py-16">
+          <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-neutral-900">
+            Lunas Tax <br /> Group
+          </h1>
+          <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-700">
+            Tax help made <br /> simple and <br /> straightforward
+          </p>
 
-        <div className="mt-6 flex items-center justify-center gap-3">
-          <Link
-            href="/contact"
-            className="rounded-md border border-neutral-300 bg-neutral-100 px-4 py-2 text-sm text-neutral-900 hover:bg-neutral-200"
-          >
-            Contact Us
-          </Link>
-          <Link
-            href="/#services"
-            className="rounded-md bg-neutral-800 px-4 py-2 text-sm text-white hover:bg-neutral-900"
-          >
-            Learn More
-          </Link>
+          <div className="mt-8 flex items-center justify-center gap-3">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-lg border-2 border-purple-600 bg-white px-6 py-2.5 text-sm font-medium text-purple-600 transition-all hover:bg-purple-100 active:scale-95"
+            >
+              Contact Us
+            </Link>
+            <Link
+              href="/#services"
+              className="inline-flex items-center justify-center rounded-lg bg-purple-600 px-6 py-2.5 text-sm font-medium text-white transition-all hover:bg-purple-700 active:scale-95"
+            >
+              Learn More
+            </Link>
+          </div>
+        </div>
+
+        {/* Trust strip */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-center text-sm text-neutral-600 md:gap-6">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <span>IRS-compliant</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <span>Secure docs</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-green-600" />
+            <span>Fast turnaround</span>
+          </div>
         </div>
       </section>
 
@@ -147,15 +165,17 @@ export default function HomePage() {
           Everything you need for tax and accounting peace of mind.
         </p>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {services.map((s) => (
-            <div key={s.title} className="flex gap-3">
-              <div className="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-300">
-                <Moon className="h-4 w-8 text-neutral-700" />
-              </div>
-              <div>
-                <h3 className="text-base font-semibold">{s.title}</h3>
-                <p className="mt-1 text-sm text-neutral-600">{s.body}</p>
+            <div key={s.title} className="group rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-purple-200 hover:translate-y-[-2px]">
+              <div className="flex gap-3">
+                <div className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-purple-100 group-hover:bg-purple-100">
+                  <Moon className="h-5 w-5" style={{ color: "#6B2A92" }} />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base font-semibold text-neutral-900">{s.title}</h3>
+                  <p className="mt-1 text-sm text-neutral-600">{s.body}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -182,20 +202,20 @@ function FaqAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
         {faqs.map((f, idx) => {
           const open = openIndex === idx;
           return (
-            <div key={f.q} className="rounded-md border border-neutral-200">
+            <div key={f.q} className="group rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all hover:shadow-md hover:border-purple-200">
               <button
                 type="button"
-                className="flex w-full items-start justify-between gap-4 px-4 py-3 text-left"
+                className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-purple-90/30"
                 aria-expanded={open}
                 onClick={() => setOpenIndex(open ? null : idx)}
               >
-                <span className="font-semibold">{f.q}</span>
-                <span className="text-lg leading-none text-neutral-500">
+                <span className="font-semibold text-neutral-900">{f.q}</span>
+                <span className="text-lg leading-none text-neutral-500 transition-colors group-hover:text-purple-600">
                   {open ? "−" : "+"}
                 </span>
               </button>
               {open && (
-                <div className="px-4 pb-4 text-sm text-neutral-600">{f.a}</div>
+                <div className="border-t border-neutral-100 px-5 py-4 text-sm text-neutral-600">{f.a}</div>
               )}
             </div>
           );
