@@ -105,7 +105,7 @@ export default function ContactPage() {
       setModal({
         title: "Something went wrong",
         body:
-          "PLACEHOLDER TEXT — Sending failed. Check EmailJS configuration and template variables, then try again.",
+          "Sending failed. Check EmailJS configuration and template variables, then try again.",
       });
     } finally {
       setSubmitting(false);
@@ -113,10 +113,12 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <section className="pt-4 text-center">
-        <h1 className="text-4xl font-semibold md:text-5xl">Contact Us</h1>
-        <p className="mx-auto mt-4 max-w-sm text-lg text-neutral-600">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+          Contact Us
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 mx-auto">
           Get in touch for any questions or inquiries you might have.
         </p>
       </section>
