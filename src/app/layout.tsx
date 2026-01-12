@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   description:
     "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 472-9260 or contact us online.",
   icons: {
-    icon: "/icon.png",
+    icon: [
+      "/favicon.ico",
+      { url: "/favicon.ico"}, 
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
   },
   };
 
