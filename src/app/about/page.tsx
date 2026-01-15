@@ -41,7 +41,7 @@ export default function AboutPage() {
     {
       image: obdulia,
       name: "Obdulia Melendez, Office Coordinator",
-      bio: "I enjoy working in an office, learning every day, collaborating with my team, and spending quality time with my family and frie",
+      bio: "I enjoy working in an office, learning every day, collaborating with my team, and spending quality time with my family and friends.",
     },
   ];
 
