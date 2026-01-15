@@ -9,7 +9,7 @@ import weListen from "@/assets/weListen.png";
 import quickAnswers from "@/assets/quickAnswers.png";
 import expertiseYouCanTrust from "@/assets/expertiseYouCanTrust.png";
 import success from "@/assets/success.png";
-import beatriz from "@/assets/beatriz.jpg";
+import beatriz from "@/assets/beatriz.png";
 import obdulia from "@/assets/obdulia.jpg";
 import yngrid from "@/assets/yngrid.png";
 
@@ -41,7 +41,7 @@ export default function AboutPage() {
     {
       image: obdulia,
       name: "Obdulia Melendez, Office Coordinator",
-      bio: "Bio for this team member.",
+      bio: "I enjoy working in an office, learning every day, collaborating with my team, and spending quality time with my family and frie",
     },
   ];
 
