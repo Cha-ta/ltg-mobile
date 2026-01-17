@@ -22,9 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="scroll-smooth">
       <body className="min-h-screen bg-neutral-900 text-neutral-900">
         {/* Centered “panel” like the comp */}
-        <div className="mx-auto min-h-screen w-full max-w-5xl bg-white md:shadow-xl">
+        <div className="mx-auto min-h-screen w-full bg-white md:shadow-xl">
           <Header />
-          <main className="px-4 pb-12 pt-8 md:px-8">{children}</main>
+          <main className="mx-auto max-w-7xl px-4 pb-12 pt-8 md:px-8">{children}</main>
           <Footer />
         </div>
         <Analytics />
