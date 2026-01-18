@@ -7,7 +7,7 @@ import Footer from "@/app/components/Footer";
 export const metadata: Metadata = {
   title: "Lunas Tax Group | Tax Preparation in Stockton, CA",
   description:
-    "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 472-9260 or contact us online.",
+    "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 470-1134 or contact us online.",
   icons: {
     icon: [
       "/favicon.ico",
