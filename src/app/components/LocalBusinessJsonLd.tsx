@@ -5,7 +5,8 @@ const jsonLd = {
     name: "Lunas Tax Group",
     url: "https://lunastaxgroup.com",
     telephone: "+1-209-470-1134",
-    image: "https://lunastaxgroup.com/favicon.ico", // optional; ensure it exists
+    email: "Lunasgroup1@gmail.com",
+    image: "https://lunastaxgroup.com/favicon.ico",
     address: {
     "@type": "PostalAddress",
     streetAddress: "2087 Grand Canal Blvd Ste 10",
