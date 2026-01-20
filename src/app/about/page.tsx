@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: "About Lunas Tax Group | Meet Our Tax Experts in Stockton",
   description:
     "Learn about Lunas Tax Group's mission to provide trusted tax and accounting services to Stockton, CA. Meet our team and our commitment to your financial success.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 
