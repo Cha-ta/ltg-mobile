@@ -94,7 +94,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="pt-4">
         <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 px-6 py-12 text-center md:px-8 md:py-16">
-          <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-neutral-900">
+          <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-purple-800">
             Lunas Tax <br /> Group
           </h1>
           <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-700">
