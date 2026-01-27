@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-neutral-900 text-neutral-900">        <LocalBusinessJsonLd />        {/* Centered “panel” like the comp */}
         <div className="mx-auto min-h-screen w-full bg-white md:shadow-xl">
           <Header />
