@@ -7,7 +7,6 @@ import { Moon, CheckCircle2 } from "lucide-react";
 
 
 import outsideOffice from "@/assets/outsideOffice.png";
-import insideOffice from "@/assets/insideOffice.png";
 
 
 
@@ -134,22 +133,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Panel Image Double */}
+      {/* Panel Image */}
       <section className="space-y-4">
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="mx-auto max-w-2xl md:max-w-4xl">
           <div className="overflow-hidden rounded-md border border-neutral-200">
             <Image
               src={outsideOffice}
               alt="Outside view of office"
-              width={1200}
-              height={800}
-              className="h-auto w-full object-cover"
-            />
-          </div>
-          <div className="overflow-hidden rounded-md border border-neutral-200">
-            <Image
-              src={insideOffice}
-              alt="Inside view of office"
               width={1200}
               height={800}
               className="h-auto w-full object-cover"
