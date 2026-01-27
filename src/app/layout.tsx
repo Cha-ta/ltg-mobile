@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lunastaxgroup.com"),
   title: "Lunas Tax Group | Tax Preparation in Stockton, CA",
   description:
-    "Tax preparation, bookkeeping, payroll, notary, and ITIN help in Stockton, CA. Call (209) 470-1134 or contact us online.",
+    "Lunas Tax Group: Tax preparation, Bookkeeping, Payroll, Notary, and ITIN help in Stockton, CA. Call (209) 470-1134 or contact us online. 2087 Grand Canal Blvd #10, Stockton, CA 95207",
   icons: {
     icon: [
       "/favicon.ico",
