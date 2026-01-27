@@ -80,7 +80,7 @@ export default function AboutPage() {
     <div className="space-y-12">
       {/* Hero */}
       <section className="pt-4 text-center">
-        <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl">
+        <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-purple-800">
           Over a decade <br />
           of serving this <br />
           community
@@ -95,14 +95,14 @@ export default function AboutPage() {
       {/* About the Business (text + image = one section) */}
       <section className="space-y-6">
         <div className="space-y-2 text-center">
-          <h2 className="text-lg font-semibold">About the Business</h2>
+          <h2 className="text-lg font-semibold text-purple-800">About the Business</h2>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
           <div className="space-y-6 text-sm text-neutral-700">
 
             <div className="text-center">
-              <h2 className="text-sm font-semibold text-neutral-900">Specialties</h2>
+              <h2 className="text-sm font-semibold text-purple-900">Specialties</h2>
             </div>
             
             <p className="leading-relaxed text-neutral-700">
@@ -114,7 +114,7 @@ export default function AboutPage() {
             </p>
 
             <div className="space-y-2 text-center">
-              <h2 className="text-sm font-semibold text-neutral-900">History</h2>
+              <h2 className="text-sm font-semibold text-purple-900">History</h2>
             </div>
 
             <p className="leading-relaxed text-neutral-700">

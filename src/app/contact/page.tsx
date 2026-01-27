@@ -115,7 +115,7 @@ export default function ContactPage() {
   return (
     <div className="space-y-8">
       <section className="pt-4 text-center">
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-purple-900 md:text-4xl">
           Contact Us
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 mx-auto">
