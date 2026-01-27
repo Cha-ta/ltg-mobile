@@ -80,6 +80,7 @@ export default function AboutPage() {
     <div className="space-y-12">
       {/* Hero */}
       <section className="pt-4 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 px-6 py-12 text-center md:px-8 md:py-16">
         <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-purple-800">
           Over a decade <br />
           of serving this <br />
@@ -90,12 +91,13 @@ export default function AboutPage() {
           We&apos;ve built our reputation on reliability, expertise, and a genuine
           commitment to the people we serve.
         </p>
+        </div>
       </section>
 
       {/* About the Business (text + image = one section) */}
       <section className="space-y-6">
         <div className="space-y-2 text-center">
-          <h2 className="text-lg font-semibold text-purple-800">About the Business</h2>
+          <h2 className="text-lg font-semibold text-purple-800 font-semibold">About the Business</h2>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">

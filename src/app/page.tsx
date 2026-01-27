@@ -96,7 +96,7 @@ export default function HomePage() {
           <h1 className="mx-auto max-w-md text-4xl font-semibold leading-tight md:text-5xl text-purple-800">
             Lunas Tax Group Inc
           </h1>
-          <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-700">
+          <p className="mx-auto mt-4 max-w-xs text-lg text-neutral-600">
             Tax help made <br /> simple and straightforward
           </p>
 

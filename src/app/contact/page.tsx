@@ -115,12 +115,14 @@ export default function ContactPage() {
   return (
     <div className="space-y-8">
       <section className="pt-4 text-center">
+        <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 px-6 py-12 text-center md:px-8 md:py-16">
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-purple-900 md:text-4xl">
           Contact Us
         </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 mx-auto">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600 mx-auto">
           Get in touch for any questions or inquiries you might have.
         </p>
+        </div>
       </section>
 
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
