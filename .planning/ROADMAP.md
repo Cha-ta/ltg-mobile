@@ -24,10 +24,10 @@ This project adds a single feature to an existing, live Next.js site: an auto-sc
   3. The carousel auto-scrolls continuously without user interaction, looping back to the start after the last image
   4. The section has a heading that matches the site's existing design language (purple accents, clean layout)
   5. The carousel displays correctly on both mobile and desktop viewports
-**Plans**: TBD
+**Plans:** 1 plan
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md — Create ReviewsCarousel component and integrate into home page
 
 ## Progress
 
