@@ -7,6 +7,7 @@ import { Moon, CheckCircle2 } from "lucide-react";
 
 
 import outsideOffice from "@/assets/outsideOffice.png";
+import ReviewsCarousel from "@/app/components/ReviewsCarousel";
 
 
 
@@ -174,6 +175,9 @@ export default function HomePage() {
 
       {/* FAQ */}
       <FaqAccordion faqs={faqs} />
+
+      {/* Reviews */}
+      <ReviewsCarousel />
     </div>
   );
 }
