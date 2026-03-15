@@ -7,11 +7,11 @@
 
 ### Reviews Section
 
-- [ ] **REVW-01**: User can see a testimonial/reviews section on the home page between FAQ and footer
-- [ ] **REVW-02**: Section displays 5 review images (Review1.png–Review5.png) in a horizontal carousel
-- [ ] **REVW-03**: Carousel auto-scrolls horizontally at a steady pace, looping continuously
-- [ ] **REVW-04**: Section has a heading (e.g., "What Our Clients Say") matching site design
-- [ ] **REVW-05**: Carousel is responsive — works on mobile and desktop
+- [x] **REVW-01**: User can see a testimonial/reviews section on the home page between FAQ and footer
+- [x] **REVW-02**: Section displays 5 review images (Review1.png–Review5.png) in a horizontal carousel
+- [x] **REVW-03**: Carousel auto-scrolls horizontally at a steady pace, looping continuously
+- [x] **REVW-04**: Section has a heading (e.g., "What Our Clients Say") matching site design
+- [x] **REVW-05**: Carousel is responsive — works on mobile and desktop
 
 ## v2 Requirements
 
@@ -38,11 +38,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| REVW-01 | Phase 1 | Pending |
-| REVW-02 | Phase 1 | Pending |
-| REVW-03 | Phase 1 | Pending |
-| REVW-04 | Phase 1 | Pending |
-| REVW-05 | Phase 1 | Pending |
+| REVW-01 | Phase 1 | Complete |
+| REVW-02 | Phase 1 | Complete |
+| REVW-03 | Phase 1 | Complete |
+| REVW-04 | Phase 1 | Complete |
+| REVW-05 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 5 total

@@ -10,7 +10,7 @@ This project adds a single feature to an existing, live Next.js site: an auto-sc
 - Integer phases (1, 2, 3): Planned milestone work
 - Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
 
-- [ ] **Phase 1: Reviews Carousel** - Auto-scrolling customer review images on the home page
+- [x] **Phase 1: Reviews Carousel** - Auto-scrolling customer review images on the home page (completed 2026-03-15)
 
 ## Phase Details
 
@@ -24,7 +24,7 @@ This project adds a single feature to an existing, live Next.js site: an auto-sc
   3. The carousel auto-scrolls continuously without user interaction, looping back to the start after the last image
   4. The section has a heading that matches the site's existing design language (purple accents, clean layout)
   5. The carousel displays correctly on both mobile and desktop viewports
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 Plans:
 - [ ] 01-01-PLAN.md — Create ReviewsCarousel component and integrate into home page
@@ -36,4 +36,4 @@ Phases execute in numeric order.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Reviews Carousel | 0/1 | Not started | - |
+| 1. Reviews Carousel | 1/1 | Complete   | 2026-03-15 |
