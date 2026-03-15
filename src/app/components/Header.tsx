@@ -10,7 +10,8 @@ type NavItem = { label: string; href: string };
 
 export default function Header() {
     const pathname = usePathname();
-    const [open, setOpen] = useState(false);
+    const [openKey, setOpenKey] = useState<string | null>(null);
+    const open = openKey !== null && openKey === pathname;
 
     const nav: NavItem[] = useMemo(
         () => [
@@ -23,16 +24,11 @@ export default function Header() {
     []
     );
 
-  // Close drawer on route change
-    useEffect(() => {
-        setOpen(false);
-    }, [pathname]);
-
   // Close on Escape
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") setOpenKey(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -76,7 +72,7 @@ export default function Header() {
         className="inline-flex items-center justify-center rounded-md border border-neutral-200 p-2 md:hidden"
         aria-label="Open menu"
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={() => setOpenKey(pathname)}
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -89,7 +85,7 @@ export default function Header() {
           <button
             className="absolute inset-0 bg-black/40"
             aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            onClick={() => setOpenKey(null)}
           />
           {/* Panel */}
           <div className="absolute right-0 top-0 h-full w-[80%] max-w-sm bg-white shadow-xl">
@@ -99,7 +95,7 @@ export default function Header() {
                 type="button"
                 className="rounded-md border border-neutral-200 p-2"
                 aria-label="Close menu"
-                onClick={() => setOpen(false)}
+                onClick={() => setOpenKey(null)}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -110,7 +106,7 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 className="rounded-md px-3 py-2 text-sm text-neutral-800 hover:bg-neutral-100"
-                onClick={() => setOpen(false)}
+                onClick={() => setOpenKey(null)}
                 >
                   {item.label}
                 </Link>

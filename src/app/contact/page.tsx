@@ -101,7 +101,7 @@ export default function ContactPage() {
       // Clear form after success
       setForm({ fullName: "", phone: "", email: "", subject: "", message: "" });
       setErrors({});
-    } catch (err) {
+    } catch {
       setModal({
         title: "Something went wrong",
         body:
