@@ -43,7 +43,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 Phase: 1 of 1 (Reviews Carousel)
 Plan: 1 of 1 in current phase (complete)
 Status: Complete
-Last activity: 2026-03-15 — Completed 01-01-PLAN.md
+Last activity: 2026-03-16 - Completed quick task 1: Fix carousel image sizing
 
 Progress: [██████████] 100%
 
@@ -86,6 +86,12 @@ None yet.
 ### Blockers/Concerns
 
 None yet.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 1 | Fix carousel image sizing | 2026-03-16 | 8de4d7d | [1-fix-carousel-image-sizing](./quick/1-fix-carousel-image-sizing/) |
 
 ## Session Continuity
 
