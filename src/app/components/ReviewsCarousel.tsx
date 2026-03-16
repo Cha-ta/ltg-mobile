@@ -30,7 +30,7 @@ export default function ReviewsCarousel() {
       <div className="mt-6 overflow-hidden">
         <div
           className="flex gap-4 w-max"
-          style={{ animation: "scroll 25s linear infinite" }}
+          style={{ animation: "scroll 55s linear infinite" }}
         >
           {allReviews.map((review, idx) => (
             <div key={idx} className="flex-shrink-0">
@@ -39,6 +39,7 @@ export default function ReviewsCarousel() {
                 alt={review.alt}
                 width={560}
                 height={280}
+                loading="lazy"
                 className="h-auto w-[480px] rounded-xl shadow-md md:w-[560px]"
               />
             </div>
