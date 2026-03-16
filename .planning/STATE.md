@@ -43,7 +43,7 @@ See: .planning/PROJECT.md (updated 2026-03-15)
 Phase: 1 of 1 (Reviews Carousel)
 Plan: 1 of 1 in current phase (complete)
 Status: Complete
-Last activity: 2026-03-16 - Completed quick task 1: Fix carousel image sizing
+Last activity: 2026-03-15 - Completed quick task 2: Fix carousel infinite scroll loop images
 
 Progress: [██████████] 100%
 
@@ -92,6 +92,7 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 1 | Fix carousel image sizing | 2026-03-16 | 8de4d7d | [1-fix-carousel-image-sizing](./quick/1-fix-carousel-image-sizing/) |
+| 2 | Fix carousel infinite scroll loop images | 2026-03-15 | b51cbe9 | [2-fix-carousel-infinite-scroll-loop-images](./quick/2-fix-carousel-infinite-scroll-loop-images/) |
 
 ## Session Continuity
 
