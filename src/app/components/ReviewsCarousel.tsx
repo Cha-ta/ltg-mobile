@@ -30,16 +30,16 @@ export default function ReviewsCarousel() {
       <div className="mt-6 overflow-hidden">
         <div
           className="flex gap-4"
-          style={{ animation: "scroll 45s linear infinite" }}
+          style={{ animation: "scroll 55s linear infinite" }}
         >
           {allReviews.map((review, idx) => (
             <div key={idx} className="flex-shrink-0">
               <Image
                 src={review.src}
                 alt={review.alt}
-                width={480}
+                width={560}
                 height={280}
-                className="h-auto w-[340px] rounded-xl shadow-md md:w-[480px]"
+                className="h-auto w-[480px] rounded-xl shadow-md md:w-[560px]"
               />
             </div>
           ))}
